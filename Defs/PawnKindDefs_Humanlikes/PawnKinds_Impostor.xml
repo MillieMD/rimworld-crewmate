@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+
+  <PawnKindDef Name="BaseImpostor" Abstract="True">
+    <defaultFactionDef>Impostor_Faction</defaultFactionDef>
+    <label>impostor</label>
+    <race>Crewmate</race>
+
+    <apparelTags>
+      <li>IndustrialBasic</li>
+    </apparelTags>
+    <apparelIgnoreSeasons>true</apparelIgnoreSeasons>
+
+    <techHediffsChance>0.40</techHediffsChance>
+    <techHediffsTags>
+      <li>Advanced</li>
+      <li>AdvancedWeapon</li>
+    </techHediffsTags>
+
+    <combatPower>100</combatPower>
+    <initialWillRange>10~15</initialWillRange>
+    <initialResistanceRange>20~25</initialResistanceRange>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="BaseImpostor">
+    <defName>Impostor_Leader</defName>
+    <label>impostor queen</label>
+    <factionLeader>true</factionLeader>
+    <backstoryCryptosleepCommonality>0.05</backstoryCryptosleepCommonality>
+    <chemicalAddictionChance>0.05</chemicalAddictionChance>
+    <apparelMoney>1000~1500</apparelMoney>
+
+    <techHediffsMoney>2000~3000</techHediffsMoney>
+
+    <initialResistanceRange>20~25</initialResistanceRange>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="SlaveBase">
+    <defName>Crewmate_Slave</defName>
+    <label>enslaved crewmate</label>
+    <race>Crewmate</race>
+    <factionLeader>false</factionLeader>
+    <backstoryCryptosleepCommonality>0.05</backstoryCryptosleepCommonality>
+    <chemicalAddictionChance>0.05</chemicalAddictionChance>
+
+    <isFighter>false</isFighter>
+    <useFactionXenotypes>false</useFactionXenotypes>
+    <xenotypeSet>
+      <xenotypeChances>
+        <Crewmate>999</Crewmate>
+      </xenotypeChances>
+    </xenotypeSet>
+
+    <apparelMoney>500</apparelMoney>
+    <techHediffsMoney>0</techHediffsMoney>
+
+    <modExtensions>
+      <li Class="Crewmate.GuestStatusExtension">
+        <guestStatus>Slave</guestStatus>
+      </li>
+    </modExtensions>
+
+  </PawnKindDef>
+
+</Defs>

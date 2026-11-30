@@ -77,7 +77,7 @@
             </points>
         </maxPawnCostPerTotalPointsCurve>
 
-        <canStageAttacks>false</canStageAttacks>
+        <canStageAttacks>true</canStageAttacks>
         <pawnGroupMakers>
             <li>
                 <kindDef>Trader</kindDef>
@@ -94,6 +94,18 @@
                     <Villager>3</Villager>
                     <Town_Guard>5</Town_Guard>
                 </guards>
+            </li>
+            <li>
+                <kindDef>Combat</kindDef>
+                <commonality>100</commonality>
+                <disallowedStrategies>
+                    <li>Siege</li>
+                </disallowedStrategies>
+                <options>
+                    <Thrasher>10</Thrasher>
+                    <Mercenary_Slasher>10</Mercenary_Slasher>
+                    <PirateBoss>5</PirateBoss>
+                </options>
             </li>
             <li>
                 <kindDef>Settlement</kindDef>
