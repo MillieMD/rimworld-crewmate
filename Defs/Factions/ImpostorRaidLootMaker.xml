@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Defs>
+    <ThingSetMakerDef>
+        <defName>ImpostorRaidLootMaker</defName>
+        <root Class="ThingSetMaker_MarketValue">
+            <fixedParams>
+                <filter>
+                    <thingDefs>
+                        <li>Silver</li>
+                        <li>MedicineIndustrial</li>
+                        <li>MealSurvivalPack</li>
+                        <li>GoJuice</li>
+                        <li>BionicVisor</li>
+                        <li>Neutroamine</li>
+                    </thingDefs>
+                </filter>
+            </fixedParams>
+        </root>
+    </ThingSetMakerDef>
+</Defs>

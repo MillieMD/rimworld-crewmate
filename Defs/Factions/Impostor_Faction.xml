@@ -73,6 +73,8 @@
         <canStageAttacks>true</canStageAttacks>
         <canSiege>true</canSiege>
 
+        <raidLootMaker>ImpostorRaidLootMaker</raidLootMaker>
+
         <pawnGroupMakers>
             <li>
                 <kindDef>Combat</kindDef>
