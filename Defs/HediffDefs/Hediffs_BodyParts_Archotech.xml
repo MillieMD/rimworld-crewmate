@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Defs>
+    <HediffDef ParentName="AddedBodyPartBase">
+    <defName>ArchotechVisor</defName>
+    <label>archotech visor</label>
+    <labelNoun>an archotech visor</labelNoun>
+    <description>An installed archotech visor. It perceives every type of electromagnetic radiation, including radio waves, infrared, light, x-rays, and gamma rays. Its visual acuity is precise enough to read handwriting from twenty meters away. It can emit various wavelengths of radiation like a flashlight, and has an internal subpersona AI which helps highlight useful visual information. Its internal workings are a mystery to human minds.</description>
+    <descriptionHyperlinks><ThingDef>ArchotechVisor</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>ArchotechVisor</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.50</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+   <renderNodeProperties>
+            <li Class="PawnRenderNodeProperties">
+                <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+                <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+                <texPath>Things/Pawn/Wounds/ArchotechVisor</texPath>
+                <rotDrawMode>Fresh</rotDrawMode>
+                <parentTagDef>Head</parentTagDef>
+                <drawData>
+                    <defaultData>
+                        <layer>71</layer>
+                    </defaultData>
+                </drawData>
+            </li>
+        </renderNodeProperties>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartArchotechBase">
+    <defName>ArchotechVisor</defName>
+    <label>archotech visor</label>
+    <description>An artificial visor built by an archotech. It perceives every type of electromagnetic radiation, including radio waves, infrared, light, x-rays, and gamma rays. Its visual acuity is precise enough to read handwriting from twenty meters away. It can emit various wavelengths of radiation like a flashlight, and has an internal subpersona AI which helps highlight useful visual information. Its internal workings are a mystery to human minds.</description>
+    <descriptionHyperlinks><RecipeDef>InstallArchotechVisor</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <MarketValue>2800</MarketValue>
+      <Mass>0.3</Mass>
+    </statBases>
+    <thingSetMakerTags>
+      <li>RewardStandardCore</li>
+    </thingSetMakerTags>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallBodyPartArtificialBase">
+    <defName>InstallArchotechVisor</defName>
+    <label>install archotech visor</label>
+    <description>Install an archotech visor.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ArchotechVisor</ThingDef>
+      <HediffDef>ArchotechVisor</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing archotech visor.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ArchotechVisor</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>ArchotechVisor</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Crewmate_Visor</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>ArchotechVisor</addsHediff>
+  </RecipeDef>
+</Defs>

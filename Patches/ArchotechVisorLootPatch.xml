@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Patches>
+    <Operation Class="PatchOperationInsert">
+        <xpath>Defs/ThingSetMakerDef/root/options/li/thingSetMaker/fixedParams/filter/thingDefs/li[text()="ArchotechEye"]</xpath>
+        <order>Append</order>
+        <value>
+            <li>ArchotechVisor</li>
+        </value>
+    </Operation>
+</Patches>
