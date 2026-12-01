@@ -12,12 +12,15 @@ namespace Crewmate
         {
             var harmony = new Harmony("serprentino.amongus");
             harmony.PatchAll();
-            Debug("CrewmatePatches initialised");
+
+            Debug("[Crewmate] Harmony patches initialised");
 
             // Multiplayer patches start here!
             if(!MP.enabled) return;
 
             MP.RegisterAll();
+
+            Debug("[Crewmate] Multiplayer methods registered");
         }
 
         /// <summary>

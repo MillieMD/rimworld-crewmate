@@ -1,5 +1,6 @@
 using Verse;
 using HarmonyLib;
+using System.Collections.Generic;
 
 namespace Crewmate
 {
@@ -12,28 +13,51 @@ namespace Crewmate
     [HarmonyPatch]
     public class ViolencePatch
     {
-        [HarmonyPatch(typeof(Pawn), "WorkTagIsDisabled")]
-        public static bool Prefix(Pawn __instance, WorkTags w, ref bool __result)
+
+        /// <summary>
+        /// Remove violent worktypes from the DisabledWorkTypes list, 
+        /// if the Pawn has a gene that forces them to be capable of violence
+        /// </summary>
+        /// <param name="__result">List of WorkTypeDefs the pawn is incapable of</param>
+        [HarmonyPatch(typeof(Pawn), "GetDisabledWorkTypes")]
+        public static void Postfix(Pawn __instance, ref List<WorkTypeDef> __result)
         {
+            if (!ModsConfig.BiotechActive) return; // Just do the normal method
+            if (__instance.genes == null) return;
 
-            if(!ModsConfig.BiotechActive) return true; // Just do the normal method
+            bool overriden = overrideIncapableViolence(__instance);
 
-            if(w != WorkTags.Violent) return true; // Irrelevant, go do normal method
-
-            bool overrideIncapableViolence = false;
-
-            if(__instance.genes == null) return true;
-
-            foreach(Gene gene in __instance.genes?.GenesListForReading)
+            if(overriden)
             {
-                if(!gene.def.HasModExtension<ViolenceOverride>()) continue;
+                __result.Remove(RimWorld.WorkTypeDefOf.Hunting);
+            }
+        }
 
-                overrideIncapableViolence = gene.def.GetModExtension<ViolenceOverride>().overrideIncapableViolence;
+        /// <summary>
+        /// Each bit in CombinedDisabledWorkTags represents a Work Tag that the Pawn cannot do.
+        /// If the pawn has a gene that forces them to be capable of violence, flip the Violence Work Tag bit
+        /// </summary>
+        [HarmonyPatch(typeof(Pawn), "CombinedDisabledWorkTags", MethodType.Getter)]
+        public static void Postfix(Pawn __instance, ref WorkTags __result)
+        {
+            if(overrideIncapableViolence(__instance))
+            {
+                __result &= ~WorkTags.Violent; // Turn off the Violent WorkTag bit
+            }
+        }
+
+        private static bool overrideIncapableViolence(Pawn pawn)
+        {
+            if (!ModsConfig.BiotechActive) return false; // Just do the normal method
+            if (pawn.genes == null) return false;
+
+            foreach (Gene gene in pawn.genes?.GenesListForReading)
+            {
+                if (!gene.def.HasModExtension<ViolenceOverride>()) continue;
+
+                return gene.def.GetModExtension<ViolenceOverride>().overrideIncapableViolence;
             }
 
-            bool incapableViolence = (__instance.CombinedDisabledWorkTags & w) != 0; // False if capable of violence
-
-            __result = incapableViolence && !overrideIncapableViolence;
             return false;
         }
     }
