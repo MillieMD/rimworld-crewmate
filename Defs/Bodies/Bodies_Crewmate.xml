@@ -8,7 +8,7 @@
       <def>Torso</def>
       <height>Middle</height>
       <depth>Outside</depth>
-      <coverage>28</coverage>
+      <coverage>1</coverage>
       <groups>
         <li>Torso</li>
       </groups>
@@ -44,7 +44,7 @@
         <li>
           <!-- HEART <3 -->
           <def>Heart</def>
-          <coverage>0.020</coverage>
+          <coverage>0.05</coverage>
           <depth>Inside</depth>
           <groups>
             <li>Torso</li>
@@ -54,7 +54,7 @@
           <!-- LUNG L -->
           <def>Lung</def>
           <customLabel>left lung</customLabel>
-          <coverage>0.025</coverage>
+          <coverage>0.25</coverage>
           <depth>Inside</depth>
           <groups>
             <li>Torso</li>
@@ -64,7 +64,7 @@
           <!-- LUNG R -->
           <def>Lung</def>
           <customLabel>right lung</customLabel>
-          <coverage>0.025</coverage>
+          <coverage>0.25</coverage>
           <depth>Inside</depth>
           <groups>
             <li>Torso</li>
@@ -359,7 +359,7 @@
             <li>
               <def>Femur</def>
               <customLabel>left cartilaginous femur</customLabel>
-              <coverage>0.05</coverage>
+              <coverage>0.25</coverage>
               <depth>Inside</depth>
               <groups>
                 <li>Legs</li>
@@ -368,7 +368,7 @@
             <li>
               <def>Tibia</def>
               <customLabel>left cartilaginous tibia</customLabel>
-              <coverage>0.05</coverage>
+              <coverage>0.25</coverage>
               <depth>Inside</depth>
               <groups>
                 <li>Legs</li>
@@ -432,7 +432,7 @@
             <li>
               <def>Femur</def>
               <customLabel>right cartilaginous femur</customLabel>
-              <coverage>0.05</coverage>
+              <coverage>0.25</coverage>
               <depth>Inside</depth>
               <groups>
                 <li>Legs</li>
@@ -441,7 +441,7 @@
             <li>
               <def>Tibia</def>
               <customLabel>right cartilaginous tibia</customLabel>
-              <coverage>0.05</coverage>
+              <coverage>0.25</coverage>
               <depth>Inside</depth>
               <groups>
                 <li>Legs</li>
