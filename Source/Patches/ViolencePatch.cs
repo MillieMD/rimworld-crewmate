@@ -13,7 +13,6 @@ namespace Crewmate
     [HarmonyPatch]
     public class ViolencePatch
     {
-
         /// <summary>
         /// Remove violent worktypes from the DisabledWorkTypes list, 
         /// if the Pawn has a gene that forces them to be capable of violence

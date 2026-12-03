@@ -1,39 +1,103 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Defs>
 
-  <PawnKindDef Name="BaseCrewmate" Abstract="True">
+  <PawnKindDef Name="BaseCrewmate">
+    <defName>Crewmate_Civilian</defName>
     <defaultFactionDef>Crewmate_Faction</defaultFactionDef>
     <label>crewmate</label>
     <race>Crewmate</race>
     <defaultFactionDef>Crewmate_Faction</defaultFactionDef>
+    <combatPower>20</combatPower>
 
+    <backstoryCryptosleepCommonality>0.05</backstoryCryptosleepCommonality>
+    <chemicalAddictionChance>0.05</chemicalAddictionChance>
+
+    <gearHealthRange>1~1</gearHealthRange>
+    <itemQuality>Normal</itemQuality>
+    <isFighter>false</isFighter>
+
+    <!-- Clothes -->
+    <apparelMoney>600~800</apparelMoney>
     <apparelTags>
       <li>IndustrialBasic</li>
     </apparelTags>
     <apparelIgnoreSeasons>true</apparelIgnoreSeasons>
 
-    <techHediffsChance>0.40</techHediffsChance>
+    <!-- Hediffs -->
+    <techHediffsMoney>200~500</techHediffsMoney>
+    <techHediffsChance>0.10</techHediffsChance>
     <techHediffsTags>
-      <li>Advanced</li>
-      <li>AdvancedWeapon</li>
+      <li>Simple</li>
     </techHediffsTags>
+
+    <!-- Food -->
+    <invNutrition>2.55</invNutrition>
 
     <initialWillRange>1~3</initialWillRange>
     <initialResistanceRange>9~15</initialResistanceRange>
   </PawnKindDef>
 
-  <PawnKindDef ParentName="BaseCrewmate">
+  <PawnKindDef ParentName="BaseCrewmate" Name="CombatCrewmate">
+    <defName>Crewmate_Combatant</defName>
+    <label>crewmate gunman</label>
+    <combatPower>70</combatPower>
+    <isFighter>true</isFighter>
+
+    <maxGenerationAge>65</maxGenerationAge>
+
+    <!-- Clothes -->
+    <apparelTags>
+      <li>IndustrialBasic</li>
+      <li>IndustrialMilitaryBasic</li>
+    </apparelTags>
+
+    <!-- Weapons -->
+    <weaponMoney>400~600</weaponMoney>
+    <weaponTags>
+      <li>IndustrialGunAdvanced</li>
+    </weaponTags>
+
+    <!-- Hediffs -->
+    <techHediffsTags>
+      <li>Simple</li>
+      <li>Advanced</li>
+    </techHediffsTags>
+
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="CombatCrewmate">
+    <defName>Crewmate_Trader</defName>
+    <label>crewmate trader</label>
+    <factionLeader>false</factionLeader>
+    <trader>true</trader>
+
+    <!-- Clothes -->
+    <apparelRequired>
+      <li>Apparel_AuthorityCap</li>
+    </apparelRequired>
+
+    <apparelMoney>800~1200</apparelMoney>
+
+    <!-- Hediffs -->
+    <techHediffsChance>0.20</techHediffsChance>
+    <techHediffsTags>
+      <li>Advanced</li>
+    </techHediffsTags>
+
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="CombatCrewmate">
     <defName>Crewmate_Leader</defName>
     <label>crewmate captain</label>
     <factionLeader>true</factionLeader>
-    <backstoryCryptosleepCommonality>0.05</backstoryCryptosleepCommonality>
-    <chemicalAddictionChance>0.05</chemicalAddictionChance>
-    <combatPower>1</combatPower>
-    <apparelMoney>1000~1500</apparelMoney>
+    <combatPower>80</combatPower>
 
+    <apparelMoney>1000~1500</apparelMoney>
     <techHediffsMoney>2000~3000</techHediffsMoney>
+    <weaponMoney>600</weaponMoney>
 
     <initialResistanceRange>12~17</initialResistanceRange>
   </PawnKindDef>
+
 
 </Defs>

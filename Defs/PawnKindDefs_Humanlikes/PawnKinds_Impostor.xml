@@ -5,17 +5,44 @@
     <defaultFactionDef>Impostor_Faction</defaultFactionDef>
     <label>impostor</label>
     <race>Crewmate</race>
+    <combatPower>80</combatPower>
+    <isFighter>true</isFighter>
 
+    <backstoryCryptosleepCommonality>0.05</backstoryCryptosleepCommonality>
+    <chemicalAddictionChance>0.05</chemicalAddictionChance>
+
+    <gearHealthRange>1~1</gearHealthRange>
+    <itemQuality>Normal</itemQuality>
+    <isFighter>false</isFighter>
+
+    <!-- Clothes -->
+    <apparelMoney>800~900</apparelMoney>
     <apparelTags>
       <li>IndustrialBasic</li>
+      <li>IndustrialMilitaryBasic</li>
     </apparelTags>
     <apparelIgnoreSeasons>true</apparelIgnoreSeasons>
 
-    <techHediffsChance>0.40</techHediffsChance>
+    <!-- Weapons -->
+    <weaponMoney>700~900</weaponMoney>
+    <weaponTags>
+      <li>Industrial</li>
+    </weaponTags>
+    <biocodeWeaponChance>0.3</biocodeWeaponChance>
+
+    <!-- Hediffs -->
+    <techHediffsChance>0.10</techHediffsChance>
     <techHediffsTags>
       <li>Advanced</li>
       <li>AdvancedWeapon</li>
     </techHediffsTags>
+
+    <!-- Drugs -->
+    <combatEnhancingDrugsChance>0.15</combatEnhancingDrugsChance>
+    <combatEnhancingDrugsCount>0~2</combatEnhancingDrugsCount>
+
+    <!-- Food -->
+    <invNutrition>2.55</invNutrition>
 
     <combatPower>100</combatPower>
     <initialWillRange>10~15</initialWillRange>
@@ -26,11 +53,10 @@
     <defName>Impostor_Leader</defName>
     <label>impostor queen</label>
     <factionLeader>true</factionLeader>
-    <backstoryCryptosleepCommonality>0.05</backstoryCryptosleepCommonality>
-    <chemicalAddictionChance>0.05</chemicalAddictionChance>
-    <apparelMoney>1000~1500</apparelMoney>
 
+    <apparelMoney>1000~1500</apparelMoney>
     <techHediffsMoney>2000~3000</techHediffsMoney>
+    <techHediffsChance>0.3</techHediffsChance>
 
     <initialResistanceRange>20~25</initialResistanceRange>
   </PawnKindDef>
