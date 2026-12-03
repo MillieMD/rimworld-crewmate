@@ -13,6 +13,9 @@ namespace Crewmate
     [HarmonyPatch]
     class NamingPatches
     {
+
+        private static List<string> applicableDefNames = new List<string>() {"Crewmate", "Impostor"};
+
         /// <summary>
         /// Rename a generated pawn (not babies) if they have the crewmate xenotype.
         /// Required as generated pawns are given a name before their genes are activated.
@@ -20,20 +23,7 @@ namespace Crewmate
         [HarmonyPatch(typeof(PawnGenerator), "GeneratePawn", new Type[] { typeof(PawnGenerationRequest) })]
         public static void Postfix(ref Pawn __result)
         {
-
-            XenotypeDef xenotype = __result.genes?.Xenotype;
-
-            if (!ModsConfig.BiotechActive || xenotype == null)
-            {
-                Crewmate.Debug("Biotech inactive or xenotype is null. Skipping POSTFIX of PawnGenerator.GeneratePawn");
-                return;
-            }
-
-            if (xenotype.defName != "Crewmate")
-            {
-                Crewmate.Debug($"Pawn is not a crewmate ({xenotype.defName}). Skipping POSTFIX of PawnGenerator.GeneratePawn");
-                return;
-            }
+            if (!isCrewmate(__result)) return;
 
             __result.Name = generateCrewmateName(__result);
         }
@@ -44,23 +34,29 @@ namespace Crewmate
         [HarmonyPatch(typeof(PawnBioAndNameGenerator), nameof(PawnBioAndNameGenerator.GeneratePawnName))]
         public static bool Prefix(ref Pawn pawn, ref Name __result)
         {
-            
+            if (!isCrewmate(pawn)) return true;
+
+            __result = generateCrewmateName(pawn);
+            return false;
+        }
+
+        private static bool isCrewmate(Pawn pawn)
+        {
             XenotypeDef xenotype = pawn.genes?.Xenotype;
 
             if (!ModsConfig.BiotechActive || xenotype == null)
             {
                 Crewmate.Debug("Biotech inactive or xenotype is null. Skipping PREFIX of PawnGenerator.GeneratePawn");
-                return true;
+                return false;
             }
 
-            if (xenotype.defName != "Crewmate")
+            if (!applicableDefNames.Contains(xenotype.defName))
             {
-                Crewmate.Debug($"Pawn is not a Crewmate ({xenotype.defName}). Skipping PREFIX of PawnGenerator.GeneratePawn");
-                return true;
+                Crewmate.Debug($"Naming patch does not apply to this xenotype ({xenotype.defName}). Skipping PREFIX of PawnGenerator.GeneratePawn");
+                return false;
             }
 
-            __result = generateCrewmateName(pawn);
-            return false;
+            return true;
         }
 
         /// <summary>
@@ -76,7 +72,7 @@ namespace Crewmate
             string testPawnNameSymbol = null;
             bool forceNoNick = false;
 
-            List<Rule> extraRules = getPawnColourRules(pawn.genes); 
+            List<Rule> extraRules = getPawnColourRules(pawn.genes);
 
             NameTriple name = NameTriple.FromString(NameGenerator.GenerateName(
                 nameMaker,
