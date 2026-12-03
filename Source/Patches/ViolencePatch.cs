@@ -6,10 +6,17 @@ namespace Crewmate
 {
     public class ViolenceOverride : DefModExtension
     {
+        /// <summary>
+        /// Set a pawn to always be capable of violence, even where their backstory or genes disable it
+        /// </summary>
         public bool overrideIncapableViolence = false;
 
     }
 
+    /// <summary>
+    /// Allow Impostors to always be capable of violence. 
+    /// Applied via a gene with the ViolenceOverride extension
+    /// </summary>
     [HarmonyPatch]
     public class ViolencePatch
     {
@@ -26,7 +33,7 @@ namespace Crewmate
 
             bool overriden = overrideIncapableViolence(__instance);
 
-            if(overriden)
+            if (overriden)
             {
                 __result.Remove(RimWorld.WorkTypeDefOf.Hunting);
             }
@@ -39,12 +46,13 @@ namespace Crewmate
         [HarmonyPatch(typeof(Pawn), "CombinedDisabledWorkTags", MethodType.Getter)]
         public static void Postfix(Pawn __instance, ref WorkTags __result)
         {
-            if(overrideIncapableViolence(__instance))
+            if (overrideIncapableViolence(__instance))
             {
                 __result &= ~WorkTags.Violent; // Turn off the Violent WorkTag bit
             }
         }
 
+        /// <returns>True if the pawn should always be capable of violence</returns>
         private static bool overrideIncapableViolence(Pawn pawn)
         {
             if (!ModsConfig.BiotechActive) return false; // Just do the normal method
