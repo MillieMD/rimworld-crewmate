@@ -10,8 +10,6 @@ namespace Crewmate
     [StaticConstructorOnStartup]
     public static class Crewmate
     {
-        private static List<string> xenotypeDefNames = new List<string>() {"Crewmate", "Impostor"};
-
         static Crewmate()
         {
             var harmony = new Harmony("serprentino.amongus");
@@ -37,27 +35,20 @@ namespace Crewmate
         }
 
         /// <summary>
-        /// Check if the given pawn is a Crewmate. Also includes Impostors as they spawn with the Crewmate body type
+        /// Check if the given pawn has a Crewmate Body i.e. has a Visor, has a Cuttlebone
         /// </summary>
-        /// <param name="pawn">Pawn to check</param>
-        /// <returns>True if the pawn is a Crewmate</returns>
         public static bool isCrewmate(Pawn pawn)
         {
-            XenotypeDef xenotype = pawn.genes?.Xenotype;
-
-            if (!ModsConfig.BiotechActive || xenotype == null)
-            {
-                Crewmate.Debug("Biotech inactive or xenotype is null. Skipping PREFIX of PawnGenerator.GeneratePawn");
-                return false;
-            }
-
-            if (!xenotypeDefNames.Contains(xenotype.defName))
-            {
-                Crewmate.Debug($"Naming patch does not apply to this xenotype ({xenotype.defName}). Skipping PREFIX of PawnGenerator.GeneratePawn");
-                return false;
-            }
+            if (!ModsConfig.BiotechActive || pawn.genes == null) return false;
+            if(!pawn.genes.GenesListForReading.Any(x => x.def == GeneDefOf.Gene_Crewmate_Body)) return false;
 
             return true;
         }
+    }
+
+    [DefOf]
+    public static class GeneDefOf
+    {
+        public static GeneDef Gene_Crewmate_Body;
     }
 }

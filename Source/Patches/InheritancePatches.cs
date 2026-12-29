@@ -171,9 +171,9 @@ namespace Crewmate
                     tmpGenes.Add(result2);
                 }
             }
-            if (!tmpGenes.Contains(GeneDefOf.Inbred) && Rand.Value < PregnancyUtility.InbredChanceFromParents(mother, father, out var _))
+            if (!tmpGenes.Contains(RimWorld.GeneDefOf.Inbred) && Rand.Value < PregnancyUtility.InbredChanceFromParents(mother, father, out var _))
             {
-                tmpGenes.Add(GeneDefOf.Inbred);
+                tmpGenes.Add(RimWorld.GeneDefOf.Inbred);
             }
 
             Crewmate.Debug($"{tmpGenes.Count()} genes passed on");

@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Patch>
+
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/FleshTypeDef[defName="Normal"]/hediffWounds/li[hediff="MissingBodyPart"]/wounds</xpath>
+        <value>
+            <li>
+                <textureSouth>Things/Pawn/Wounds/MissingVisor_Fresh_south</textureSouth>
+                <textureNorth>Things/Pawn/Wounds/MissingVisor_Fresh_north</textureNorth>
+                <textureEast>Things/Pawn/Wounds/MissingVisor_Fresh_east</textureEast>
+                <textureWest>Things/Pawn/Wounds/MissingVisor_Fresh_east</textureWest>
+                <flipWest>true</flipWest>
+                <onlyOnPart>Crewmate_Visor</onlyOnPart>
+                <missingBodyPartFresh>true</missingBodyPartFresh>
+                <scale>0.7</scale>
+                <drawOffsetSouth>(0, -0.001, -0.24)</drawOffsetSouth>
+                <drawOffsetEastWest>(0, -0.001, -0.24)</drawOffsetEastWest>
+            </li>
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/FleshTypeDef[defName="Normal"]/hediffWounds/li[hediff="MissingBodyPart"]/wounds</xpath>
+        <value>
+            <li>
+                <textureSouth>Things/Pawn/Wounds/MissingVisor_Scar_south</textureSouth>
+                <textureNorth>Things/Pawn/Wounds/MissingVisor_Scar_north</textureNorth>
+                <textureEast>Things/Pawn/Wounds/MissingVisor_Scar_east</textureEast>
+                <textureWest>Things/Pawn/Wounds/MissingVisor_Scar_east</textureWest>
+                <flipWest>true</flipWest>
+                <onlyOnPart>Crewmate_Visor</onlyOnPart>
+                <missingBodyPartFresh>false</missingBodyPartFresh>
+                <scale>1</scale>
+                <drawOffsetSouth>(0, -0.001, -0.24)</drawOffsetSouth>
+                <drawOffsetEastWest>(0, -0.001, -0.24)</drawOffsetEastWest>
+            </li>
+        </value>
+    </Operation>
+
+</Patch>

@@ -8,11 +8,8 @@ namespace RimWorld
     {
         protected override Job TryGiveJob(Pawn pawn)
         {
-            Crewmate.Crewmate.Debug("JobGiver_GeneImplanter::TryGiveJob");
-
             if (!(pawn.MentalState is MentalState_GeneImplanter mentalState) || !mentalState.IsTargetStillValidAndReachable())
             {
-                Crewmate.Crewmate.Debug("Target no longer valid or reachable");
                 return null;
             }
 
