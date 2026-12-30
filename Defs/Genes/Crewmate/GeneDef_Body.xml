@@ -26,7 +26,7 @@
     <renderNodeProperties>
       <li>
         <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
-        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <workerClass>Crewmate.PawnRenderNodeWorker_Visor</workerClass>
         <texPath>Crewmate/Crewmate_Visor</texPath>
         <baseLayer>70</baseLayer>
         <rotDrawMode>Fresh, Rotting</rotDrawMode>
