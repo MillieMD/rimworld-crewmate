@@ -8,7 +8,6 @@
       <def>Torso</def>
       <height>Middle</height>
       <depth>Outside</depth>
-      <coverage>1</coverage>
       <groups>
         <li>Torso</li>
       </groups>
@@ -25,8 +24,9 @@
         </li>
         <li>
           <!-- CUTTLEBONE -->
+          <!-- TODO: larger than spine -->
           <def>Cuttlebone</def>
-          <coverage>0.3</coverage>
+          <coverage>0.025</coverage>
           <depth>Inside</depth>
           <groups>
             <li>Torso</li>
@@ -44,7 +44,7 @@
         <li>
           <!-- HEART <3 -->
           <def>Heart</def>
-          <coverage>0.05</coverage>
+          <coverage>0.02</coverage>
           <depth>Inside</depth>
           <groups>
             <li>Torso</li>
@@ -54,7 +54,7 @@
           <!-- LUNG L -->
           <def>Lung</def>
           <customLabel>left lung</customLabel>
-          <coverage>0.25</coverage>
+          <coverage>0.025</coverage>
           <depth>Inside</depth>
           <groups>
             <li>Torso</li>
@@ -64,7 +64,7 @@
           <!-- LUNG R -->
           <def>Lung</def>
           <customLabel>right lung</customLabel>
-          <coverage>0.25</coverage>
+          <coverage>0.025</coverage>
           <depth>Inside</depth>
           <groups>
             <li>Torso</li>
@@ -100,9 +100,10 @@
           </groups>
         </li>
         <li>
-		  <!-- HEAD -->
+          <!-- HEAD -->
+          <!-- TODO: seems high? -->
           <def>Head</def>
-          <coverage>0.1</coverage>
+          <coverage>0.06</coverage>
           <groups>
             <li>UpperHead</li>
             <li>FullHead</li>
@@ -113,7 +114,7 @@
               <def>Ear</def>
               <customLabel>left earhole</customLabel>
               <depth>Inside</depth>
-              <coverage>0.04</coverage>
+              <coverage>0.07</coverage>
               <groups>
                 <li>UpperHead</li>
                 <li>FullHead</li>
@@ -123,7 +124,7 @@
               <def>Ear</def>
               <customLabel>right earhole</customLabel>
               <depth>Inside</depth>
-              <coverage>0.04</coverage>
+              <coverage>0.07</coverage>
               <groups>
                 <li>UpperHead</li>
                 <li>FullHead</li>
@@ -151,16 +152,17 @@
 
             <li>
               <!-- VISOR -->
+              <!-- TODO -->
               <def>Crewmate_Visor</def>
-              <coverage>0.07</coverage>
+              <coverage>0.14</coverage>
               <groups>
                 <li>FullHead</li>
-				<li>Eyes</li>
+                <li>Eyes</li>
               </groups>
               <visibleHediffRots>
                 <li>South</li>
                 <li>West</li>
-				<li>East</li>
+                <li>East</li>
               </visibleHediffRots>
             </li>
             <li>
@@ -174,7 +176,7 @@
             <li>
               <!-- MOUTH PIECES -->
               <def>Jaw</def>
-              <coverage>0.03</coverage>
+              <coverage>0.15</coverage>
               <groups>
                 <li>Teeth</li>
                 <li>FullHead</li>
@@ -194,10 +196,9 @@
           </parts>
         </li>
         <li>
-          <!-- LEFT SHOULER + CHILDREN -->
           <def>Shoulder</def>
           <customLabel>left shoulder</customLabel>
-          <coverage>0.05</coverage>
+          <coverage>0.12</coverage>
           <woundAnchorTag>LeftShoulder</woundAnchorTag>
           <flipGraphic>true</flipGraphic>
           <groups>
@@ -205,18 +206,47 @@
           </groups>
           <parts>
             <li>
+              <def>Clavicle</def>
+              <customLabel>left clavicle</customLabel>
+              <coverage>0.09</coverage>
+              <height>Top</height>
+              <depth>Inside</depth>
+              <flipGraphic>true</flipGraphic>
+              <groups>
+                <li>Torso</li>
+              </groups>
+            </li>
+            <li>
               <def>Arm</def>
               <customLabel>left arm</customLabel>
-              <coverage>0</coverage>
+              <coverage>0.77</coverage>
               <flipGraphic>true</flipGraphic>
               <groups>
                 <li>Arms</li>
               </groups>
               <parts>
                 <li>
+                  <def>Humerus</def>
+                  <customLabel>left humerus</customLabel>
+                  <coverage>0.1</coverage>
+                  <depth>Inside</depth>
+                  <groups>
+                    <li>Arms</li>
+                  </groups>
+                </li>
+                <li>
+                  <def>Radius</def>
+                  <customLabel>left radius</customLabel>
+                  <coverage>0.1</coverage>
+                  <depth>Inside</depth>
+                  <groups>
+                    <li>Arms</li>
+                  </groups>
+                </li>
+                <li>
                   <def>Hand</def>
                   <customLabel>left hand</customLabel>
-                  <coverage>0.02</coverage>
+                  <coverage>0.14</coverage>
                   <height>Bottom</height>
                   <flipGraphic>true</flipGraphic>
                   <groups>
@@ -225,8 +255,17 @@
                   <parts>
                     <li>
                       <def>Finger</def>
+                      <customLabel>left pinky</customLabel>
+                      <coverage>0.06</coverage>
+                      <groups>
+                        <li>Hands</li>
+                        <li>LeftHand</li>
+                      </groups>
+                    </li>
+                    <li>
+                      <def>Finger</def>
                       <customLabel>left ring finger</customLabel>
-                      <coverage>0.01</coverage>
+                      <coverage>0.07</coverage>
                       <groups>
                         <li>Hands</li>
                         <li>LeftHand</li>
@@ -235,7 +274,7 @@
                     <li>
                       <def>Finger</def>
                       <customLabel>left middle finger</customLabel>
-                      <coverage>0.01</coverage>
+                      <coverage>0.08</coverage>
                       <groups>
                         <li>Hands</li>
                         <li>LeftHand</li>
@@ -245,7 +284,7 @@
                     <li>
                       <def>Finger</def>
                       <customLabel>left index finger</customLabel>
-                      <coverage>0.01</coverage>
+                      <coverage>0.07</coverage>
                       <groups>
                         <li>Hands</li>
                         <li>LeftHand</li>
@@ -254,7 +293,7 @@
                     <li>
                       <def>Finger</def>
                       <customLabel>left thumb</customLabel>
-                      <coverage>0.01</coverage>
+                      <coverage>0.08</coverage>
                       <groups>
                         <li>Hands</li>
                         <li>LeftHand</li>
@@ -267,27 +306,54 @@
           </parts>
         </li>
         <li>
-          <!-- RIGHT SHOULDER + CHILDREN -->
           <def>Shoulder</def>
           <customLabel>right shoulder</customLabel>
-          <coverage>0.05</coverage>
+          <coverage>0.12</coverage>
           <woundAnchorTag>RightShoulder</woundAnchorTag>
           <groups>
             <li>Shoulders</li>
           </groups>
           <parts>
             <li>
+              <def>Clavicle</def>
+              <customLabel>right clavicle</customLabel>
+              <coverage>0.09</coverage>
+              <height>Top</height>
+              <depth>Inside</depth>
+              <groups>
+                <li>Torso</li>
+              </groups>
+            </li>
+            <li>
               <def>Arm</def>
               <customLabel>right arm</customLabel>
-              <coverage>0</coverage>
+              <coverage>0.77</coverage>
               <groups>
                 <li>Arms</li>
               </groups>
               <parts>
                 <li>
+                  <def>Humerus</def>
+                  <customLabel>right humerus</customLabel>
+                  <coverage>0.1</coverage>
+                  <depth>Inside</depth>
+                  <groups>
+                    <li>Arms</li>
+                  </groups>
+                </li>
+                <li>
+                  <def>Radius</def>
+                  <customLabel>right radius</customLabel>
+                  <coverage>0.1</coverage>
+                  <depth>Inside</depth>
+                  <groups>
+                    <li>Arms</li>
+                  </groups>
+                </li>
+                <li>
                   <def>Hand</def>
                   <customLabel>right hand</customLabel>
-                  <coverage>0.02</coverage>
+                  <coverage>0.14</coverage>
                   <height>Bottom</height>
                   <groups>
                     <li>Hands</li>
@@ -295,8 +361,17 @@
                   <parts>
                     <li>
                       <def>Finger</def>
+                      <customLabel>right pinky</customLabel>
+                      <coverage>0.06</coverage>
+                      <groups>
+                        <li>Hands</li>
+                        <li>RightHand</li>
+                      </groups>
+                    </li>
+                    <li>
+                      <def>Finger</def>
                       <customLabel>right ring finger</customLabel>
-                      <coverage>0.01</coverage>
+                      <coverage>0.07</coverage>
                       <groups>
                         <li>Hands</li>
                         <li>RightHand</li>
@@ -305,7 +380,7 @@
                     <li>
                       <def>Finger</def>
                       <customLabel>right middle finger</customLabel>
-                      <coverage>0.01</coverage>
+                      <coverage>0.08</coverage>
                       <groups>
                         <li>Hands</li>
                         <li>RightHand</li>
@@ -315,7 +390,7 @@
                     <li>
                       <def>Finger</def>
                       <customLabel>right index finger</customLabel>
-                      <coverage>0.01</coverage>
+                      <coverage>0.07</coverage>
                       <groups>
                         <li>Hands</li>
                         <li>RightHand</li>
@@ -324,7 +399,7 @@
                     <li>
                       <def>Finger</def>
                       <customLabel>right thumb</customLabel>
-                      <coverage>0.01</coverage>
+                      <coverage>0.08</coverage>
                       <groups>
                         <li>Hands</li>
                         <li>RightHand</li>
@@ -348,7 +423,7 @@
         <li>
           <def>Leg</def>
           <customLabel>left leg</customLabel>
-          <coverage>0.1</coverage>
+          <coverage>0.14</coverage>
           <height>Bottom</height>
           <groups>
             <li>Legs</li>
@@ -359,7 +434,7 @@
             <li>
               <def>Femur</def>
               <customLabel>left cartilaginous femur</customLabel>
-              <coverage>0.25</coverage>
+              <coverage>0.1</coverage>
               <depth>Inside</depth>
               <groups>
                 <li>Legs</li>
@@ -368,7 +443,7 @@
             <li>
               <def>Tibia</def>
               <customLabel>left cartilaginous tibia</customLabel>
-              <coverage>0.25</coverage>
+              <coverage>0.1</coverage>
               <depth>Inside</depth>
               <groups>
                 <li>Legs</li>
@@ -377,7 +452,7 @@
             <li>
               <def>Foot</def>
               <customLabel>left foot</customLabel>
-              <coverage>0.01</coverage>
+              <coverage>0.1</coverage>
               <flipGraphic>true</flipGraphic>
               <groups>
                 <li>Feet</li>
@@ -386,7 +461,7 @@
                 <li>
                   <def>Toe</def>
                   <customLabel>left fourth toe</customLabel>
-                  <coverage>0.01</coverage>
+                  <coverage>0.06</coverage>
                   <groups>
                     <li>Feet</li>
                   </groups>
@@ -394,7 +469,7 @@
                 <li>
                   <def>Toe</def>
                   <customLabel>left middle toe</customLabel>
-                  <coverage>0.01</coverage>
+                  <coverage>0.06</coverage>
                   <groups>
                     <li>Feet</li>
                   </groups>
@@ -402,7 +477,7 @@
                 <li>
                   <def>Toe</def>
                   <customLabel>left second toe</customLabel>
-                  <coverage>0.01</coverage>
+                  <coverage>0.06</coverage>
                   <groups>
                     <li>Feet</li>
                   </groups>
@@ -410,7 +485,7 @@
                 <li>
                   <def>Toe</def>
                   <customLabel>left big toe</customLabel>
-                  <coverage>0.01</coverage>
+                  <coverage>0.06</coverage>
                   <groups>
                     <li>Feet</li>
                   </groups>
@@ -422,7 +497,7 @@
         <li>
           <def>Leg</def>
           <customLabel>right leg</customLabel>
-          <coverage>0.10</coverage>
+          <coverage>0.14</coverage>
           <height>Bottom</height>
           <groups>
             <li>Legs</li>
@@ -432,7 +507,7 @@
             <li>
               <def>Femur</def>
               <customLabel>right cartilaginous femur</customLabel>
-              <coverage>0.25</coverage>
+              <coverage>0.1</coverage>
               <depth>Inside</depth>
               <groups>
                 <li>Legs</li>
@@ -441,7 +516,7 @@
             <li>
               <def>Tibia</def>
               <customLabel>right cartilaginous tibia</customLabel>
-              <coverage>0.25</coverage>
+              <coverage>0.1</coverage>
               <depth>Inside</depth>
               <groups>
                 <li>Legs</li>
@@ -450,7 +525,7 @@
             <li>
               <def>Foot</def>
               <customLabel>right foot</customLabel>
-              <coverage>0.01</coverage>
+              <coverage>0.06</coverage>
               <groups>
                 <li>Feet</li>
               </groups>
@@ -458,7 +533,7 @@
                 <li>
                   <def>Toe</def>
                   <customLabel>right fourth toe</customLabel>
-                  <coverage>0.01</coverage>
+                  <coverage>0.06</coverage>
                   <groups>
                     <li>Feet</li>
                   </groups>
@@ -466,7 +541,7 @@
                 <li>
                   <def>Toe</def>
                   <customLabel>right middle toe</customLabel>
-                  <coverage>0.01</coverage>
+                  <coverage>0.06</coverage>
                   <groups>
                     <li>Feet</li>
                   </groups>
@@ -474,7 +549,7 @@
                 <li>
                   <def>Toe</def>
                   <customLabel>right second toe</customLabel>
-                  <coverage>0.01</coverage>
+                  <coverage>0.06</coverage>
                   <groups>
                     <li>Feet</li>
                   </groups>
